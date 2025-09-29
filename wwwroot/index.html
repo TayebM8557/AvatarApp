@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>آواتار هوشمند</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div id="gate" class="gate" aria-live="polite">
+        برای شروع، یک‌بار روی صفحه کلیک کنید تا صدا و میکروفون فعال شود.
+      </div>
+      <h1>آواتار صوتی</h1>
+      <section class="avatar" aria-label="آواتار">
+        <svg
+          id="avatarSvg"
+          viewBox="0 0 200 200"
+          width="240"
+          height="240"
+          role="img"
+          aria-label="چهره"
+        >
+          <circle
+            cx="100"
+            cy="100"
+            r="90"
+            fill="#ffd8a8"
+            stroke="#333"
+            stroke-width="3"
+          />
+          <circle cx="70" cy="90" r="8" fill="#333" />
+          <circle cx="130" cy="90" r="8" fill="#333" />
+          <path
+            id="mouth"
+            d="M70 135 Q100 150 130 135"
+            fill="none"
+            stroke="#333"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div class="levels" aria-hidden="true">
+          <div id="levelBar"></div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="row">
+          <label for="nameInput">اسم شما:</label>
+          <input id="nameInput" placeholder="مثلاً Tayeb" />
+        </div>
+        <p id="status" class="status"></p>
+        <pre id="debug" class="debug" aria-live="polite"></pre>
+      </section>
+    </main>
+
+    <script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+    <script src="app.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        window.App.init();
+      });
+    </script>
+  </body>
+</html>
